@@ -1,0 +1,27 @@
+# REGRAS DO PROJETO - CENTRAL G4 (ESQUELETO NEUTRO)
+
+## 1. CONTEXTO DO NEGÓCIO
+- O software é um SaaS de "Gestão de Ativos e Cotações de Preços".
+- Público-alvo: Prefeituras (Frotas) ou Empresas Privadas (Ativos Gerais).
+- Desenvolvedor: Solo Founder (MEI).
+- Hardware de Desenvolvimento: HP Pavilion g4 (Linux Mint).
+
+## 2. REQUISITOS TÉCNICOS OBRIGATÓRIOS
+- Banco de Dados: PostgreSQL hospedado na Aiven (Acesso Web).
+- Interface: Tkinter (Desktop) com transição planejada para Streamlit (Web).
+- Suporte a múltiplos usuários: No mínimo 05 acessos simultâneos sem travamentos.
+- Rastreabilidade: Toda inserção deve registrar metadados (quem, quando, onde).
+
+## 3. DIRETRIZES DE CÓDIGO (NEUTRALIDADE)
+- NOMENCLATURA: Use termos genéricos no banco de dados. 
+  - 'ativos' em vez de 'veiculos'.
+  - 'identificador' em vez de 'placa'.
+  - 'categoria' em vez de 'tipo'.
+- MODULARIDADE: Mantenha a lógica de SQL em funções separadas da UI.
+- SEGURANÇA: Sempre utilize blocos 'try/except' com fechamento de conexão 'conn.close()' no bloco 'finally'.
+- CONEXÃO: Use 'psycopg2-binary' e sempre trate a URL da Aiven com '.replace("postgresql://", "postgres://")'.
+
+## 4. PADRÕES DE INTERFACE (TKINTER)
+- Utilize 'ttk.Notebook' para navegação entre abas.
+- A aba de Relatórios deve ter um campo de busca 'expand=True' e botão à direita.
+- Mantenha um visual limpo e profissional (White Label).
